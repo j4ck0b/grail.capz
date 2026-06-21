@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAIL.CAPS — CUSTOM</title>
+    <meta name="description" content="Ekskluzywne czapki customowe tworzone ręcznie w Polsce. Wysyłka w 24h. Zaprojektuj swój własny model.">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo" id="logo-id">GRAIL<span>.CAPS</span></a>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#showcase">Showcase</a></li>
+                    <li><a href="#kreator">Kreator</a></li>
+                    <li><a href="#kolekcja">Kolekcja</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#kreator" class="btn btn-secondary" style="padding: 0.5rem 1.5rem; font-size: 0.75rem;" id="header-cta">
+                Zaprojektuj
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-section">
+        <div class="hero-content">
+            <span class="hero-tag">Hand-made z Polski</span>
+            <h1>GRAIL.CAPS</h1>
+            <p>Limitowane, ręcznie modyfikowane czapki. Perełki, piercing, distressed denim. Wszystkie gotowe projekty wysyłamy w 24 godziny.</p>
+            <div class="hero-buttons">
+                <a href="#kreator" class="btn btn-primary" id="hero-primary-btn">Zaprojektuj model</a>
+                <a href="#showcase" class="btn btn-secondary" id="hero-secondary-btn">Zobacz showcase</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3D Scroll Rotation Showcase Section -->
+    <section class="showcase-container" id="showcase">
+        <div class="showcase-sticky">
+            
+            <!-- Minimal floating texts -->
+            <div class="scroll-text-block block-left-1" id="block-1">
+                <span class="num">01 / RZEMIOSŁO</span>
+                <h3>100% HAND-MADE</h3>
+                <p>Każdy element – od naszywania perełek po wykonywanie przetarć – jest dziełem ludzkich rąk w naszej polskiej pracowni.</p>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="rotation-canvas"></canvas>
+            </div>
+            
+            <div class="scroll-text-block block-right-1" id="block-2">
+                <span class="num">02 / LOGISTYKA</span>
+                <h3>WYSYŁKA W 24H</h3>
+                <p>Wszystkie zamówienia z gotowej kolekcji opuszczają nasz magazyn w ciągu jednej doby od zakupu.</p>
+            </div>
+            
+            <div class="scroll-text-block block-left-2" id="block-3">
+                <span class="num">03 / JAKOŚĆ</span>
+                <h3>PREMIUM DETALE</h3>
+                <p>Korzystamy wyłącznie z oryginalnych baz New Era / 59Fifty oraz wyselekcjonowanych akcesoriów kaletniczych.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Section -->
+    <section class="creator-section" id="kreator">
+        <div class="section-header">
+            <h2>KREATOR CZAPKI</h2>
+            <p>Dostosuj bazę, dodaj ręcznie naszywane perełki, piercing lub spersonalizowany haft. Model odświeża się w czasie rzeczywistym zachowując pełną fakturę materiału.</p>
+        </div>
+        
+        <div class="creator-grid">
+            <!-- Left: Interactive 2D Preview (Hybrid Canvas) -->
+            <div class="creator-preview-container">
+                <div class="preview-wrapper" id="customizer-wrapper">
+                    <canvas id="customizer-canvas" width="472" height="630"></canvas>
+                </div>
+                
+                <div class="price-box">
+                    <div class="price-details">
+                        <span class="price-label">Szacowany koszt</span>
+                        <div class="price-amount" id="custom-price">179 PLN</div>
+                    </div>
+                    <span class="price-note">Wysyłka w 24H</span>
+                </div>
+            </div>
+            
+            <!-- Right: Options Panel -->
+            <div class="creator-controls">
+                <div class="control-tabs">
+                    <div class="tab-btn active" data-tab="baza">Baza</div>
+                    <div class="tab-btn" data-tab="dodatki">Dodatki</div>
+                    <div class="tab-btn" data-tab="napis">Haft</div>
+                </div>
+                
+                <!-- Tab 1: Base options -->
+                <div class="control-panel active" id="panel-baza">
+                    <div class="option-group">
+                        <div class="option-title">Styl czapki</div>
+                        <div class="options-grid" id="style-options">
+                            <div class="option-card active" data-style="fitted">
+                                <div class="option-card-label">Fitted 59Fifty</div>
+                            </div>
+                            <div class="option-card" data-style="snapback">
+                                <div class="option-card-label">Snapback</div>
+                            </div>
+                            <div class="option-card" data-style="trucker">
+                                <div class="option-card-label">Trucker Mesh</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-title">Kolor bazy</div>
+                        <div class="options-grid" id="color-options">
+                            <div class="option-card active" data-color="baby_blue" data-hex="#70d6ff">
+                                <div class="option-card-color" style="background-color: #70d6ff;"></div>
+                                <div class="option-card-label">Baby Blue</div>
+                            </div>
+                            <div class="option-card" data-color="denim_black" data-hex="#1a1a1a">
+                                <div class="option-card-color" style="background-color: #1a1a1a;"></div>
+                                <div class="option-card-label">Denim Black</div>
+                            </div>
+                            <div class="option-card" data-color="acid_wash" data-hex="#535c68">
+                                <div class="option-card-color" style="background-color: #535c68;"></div>
+                                <div class="option-card-label">Acid Gray</div>
+                            </div>
+                            <div class="option-card" data-color="sand_cream" data-hex="#f1ece1">
+                                <div class="option-card-color" style="background-color: #f1ece1;"></div>
+                                <div class="option-card-label">Sand Cream</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 2: Accessories options -->
+                <div class="control-panel" id="panel-dodatki">
+                    <div class="option-group">
+                        <div class="option-title">Detale (Ręcznie szyte)</div>
+                        <div class="checkbox-group" id="addon-options">
+                            <div class="checkbox-item" data-addon="pearls" data-price="40">
+                                <div class="checkbox-info">
+                                    <span class="checkbox-label">Białe Perełki</span>
+                                    <span class="checkbox-desc">Trójwymiarowe perły na daszku i koronie</span>
+                                </div>
+                                <span class="checkbox-price">+40 PLN</span>
+                            </div>
+                            <div class="checkbox-item" data-addon="piercing" data-price="25">
+                                <div class="checkbox-info">
+                                    <span class="checkbox-label">Metalowy Piercing</span>
+                                    <span class="checkbox-desc">Trzy stalowe kółka na daszku</span>
+                                </div>
+                                <span class="checkbox-price">+25 PLN</span>
+                            </div>
+                            <div class="checkbox-item" data-addon="distressing" data-price="15">
+                                <div class="checkbox-info">
+                                    <span class="checkbox-label">Efekt Przetarcia</span>
+                                    <span class="checkbox-desc">Sztuczne postarzenie materiału</span>
+                                </div>
+                                <span class="checkbox-price">+15 PLN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tab 3: Embroidery options -->
+                <div class="control-panel" id="panel-napis">
+                    <div class="option-group">
+                        <div class="option-title">Własny Haft</div>
+                        <div class="text-input-group">
+                            <label for="embroidery-text">Tekst (max 6 znaków):</label>
+                            <input type="text" id="embroidery-text" maxlength="6" placeholder="Wpisz np. GRAIL">
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-title">Krój pisma</div>
+                        <div class="options-grid" id="font-options">
+                            <div class="option-card active" data-font="varsity">
+                                <div class="option-card-label" style="font-family: monospace; font-size: 0.95rem; font-weight: bold;">Varsity</div>
+                            </div>
+                            <div class="option-card" data-font="gothic">
+                                <div class="option-card-label" style="font-family: serif; font-size: 0.95rem; font-weight: bold;">Gothic</div>
+                            </div>
+                            <div class="option-card" data-font="script">
+                                <div class="option-card-label" style="font-family: cursive; font-size: 0.95rem; font-weight: bold;">Script</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="option-group">
+                        <div class="option-title">Kolor nici</div>
+                        <div class="options-grid" id="thread-options">
+                            <div class="option-card active" data-thread="white" data-hex="#ffffff">
+                                <div class="option-card-color" style="background-color: #ffffff;"></div>
+                                <div class="option-card-label">Biały</div>
+                            </div>
+                            <div class="option-card" data-thread="silver" data-hex="#c0c0c0">
+                                <div class="option-card-color" style="background-color: #c0c0c0;"></div>
+                                <div class="option-card-label">Srebrny</div>
+                            </div>
+                            <div class="option-card" data-thread="black" data-hex="#111111">
+                                <div class="option-card-color" style="background-color: #111111;"></div>
+                                <div class="option-card-label">Czarny</div>
+                            </div>
+                            <div class="option-card" data-thread="gold" data-hex="#ffd700">
+                                <div class="option-card-color" style="background-color: #ffd700;"></div>
+                                <div class="option-card-label">Złoty</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Submission Form -->
+                <div class="submission-form">
+                    <form id="customizer-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="user-name">Imię i nazwisko</label>
+                                <input type="text" id="user-name" required placeholder="Napisz jak się nazywasz">
+                            </div>
+                            <div class="form-group">
+                                <label for="user-phone">Telefon</label>
+                                <input type="tel" id="user-phone" required placeholder="Numer telefonu">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-email">Email</label>
+                            <input type="email" id="user-email" required placeholder="Adres e-mail">
+                        </div>
+                        <div class="form-group">
+                            <label for="user-notes">Uwagi do projektu</label>
+                            <textarea id="user-notes" rows="2" placeholder="Wszelkie specjalne życzenia i modyfikacje..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-submit" id="submit-project-btn">
+                            Zamów przez WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Gallery Section -->
+    <section class="gallery-section" id="kolekcja">
+        <div class="section-header">
+            <h2>REALIZACJE</h2>
+            <p>Czysta galeria modeli dostarczonych do naszych klientów.</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="assets/cap_front.png" alt="Custom Cap Front View">
+                <div class="gallery-overlay">
+                    <h4>MODEL 01</h4>
+                    <p>Baby Blue / Pearls</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/cap_left.png" alt="Custom Cap Left View">
+                <div class="gallery-overlay">
+                    <h4>MODEL 02</h4>
+                    <p>Denim / Ripped</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/cap_front_right.png" alt="Custom Cap Right View">
+                <div class="gallery-overlay">
+                    <h4>MODEL 03</h4>
+                    <p>Pearl Star Pattern</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="assets/cap_back_right.png" alt="Custom Cap Back View">
+                <div class="gallery-overlay">
+                    <h4>MODEL 04</h4>
+                    <p>Back Profile / Distress</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">GRAIL<span>.CAPS</span></div>
+                <ul class="social-links">
+                    <li><a href="https://instagram.com/grail.caps" target="_blank" id="ig-link">Instagram</a></li>
+                    <li><a href="https://wa.me/48500600700" target="_blank" id="wa-link">WhatsApp</a></li>
+                    <li><a href="mailto:kontakt@grailcaps.pl" id="mail-link">Email</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 GRAIL.CAPS. MADE IN POLAND.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
